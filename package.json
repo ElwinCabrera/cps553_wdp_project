@@ -1,0 +1,28 @@
+{
+  "name": "wdp_project",
+  "version": "1.0.0",
+  "description": "We live in a time when there is a vast amount of media scattered across streaming services, which makes it difficult to pick something to watch when you don't know what to watch. Additionally, because we have what seems like endless options readily available to us, we often consume media so fast that we don't give ourselves time to internalize what we just watched, resulting in a fuzzy memory of the details years later. This application aims to solve the problem of media choice paralysis and forgetfulness in the modern era.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ElwinCabrera/cps553_wdp_project.git"
+  },
+  "author": "Elwin Cabrera",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ElwinCabrera/cps553_wdp_project/issues"
+  },
+  "homepage": "https://github.com/ElwinCabrera/cps553_wdp_project#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mysql2": "^3.24.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

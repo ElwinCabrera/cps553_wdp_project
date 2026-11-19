@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="author" content="Elwin Cabrera">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>Media Archive - Login</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <title>Media Archive - Register</title>
 </head>
 <body>
 
@@ -26,20 +26,28 @@
     </header>
 
     <main>
-
-        <h1 class="page_title">Login</h1>
+        <h1 class="page_title">Create an Account</h1>
         <img id="img1" src="images/stock_photos/ivett-m-2EJoQ2tMhpc-unsplash.jpg" alt="A collection of DVDs">
+        
 
-        <form action="" id="login_form" method="POST">
+        <form action="" id="register_form" method="POST">
+            <label for="fname">First Name:</label>
+            <input type="text" id="fname" name="fname" required>
+            <br>
+
+            <label for="lname">Last Name:</label>
+            <input type="text" id="lname" name="lname" required>
+            <br>
+
             <label for="username">Username or Email:</label>
-            <input type="text" id="username" name="username">
+            <input type="text" id="username" name="username" required>
             <br>
 
             <label for="pwd">Password:</label>
-            <input type="password" id="pwd" name="pwd">
+            <input type="password" id="pwd" name="pwd" required>
             <br>
 
-            <input type="submit" id="login_form_submit" value="Login">
+            <input type="submit" id="register_form_submit" value="Register">
 
         </form>
     </main>

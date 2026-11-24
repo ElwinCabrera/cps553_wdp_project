@@ -18,20 +18,21 @@ async function createTable() {
 }
 
 async function getAllUsers() {
-    let sql = `SELECT * FROM User;`;
-    return await conn.query(sql);
+    //let sql = `SELECT * FROM User;`;
+    //return await conn.query(sql);
+    return users;
 }
 
-// const users = [
-//     {
-//         username: "testuser0",
-//         password: "pass0"
-//     },
-//     {
-//         username: "testuser1",
-//         password: "pass1"
-//     }
-// ]
+const users = [
+    {
+        username: "testuser0",
+        password: "pass0"
+    },
+    {
+        username: "testuser1",
+        password: "pass1"
+    }
+]
 
 
 module.exports = { getAllUsers }

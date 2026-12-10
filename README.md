@@ -139,3 +139,26 @@ The image below shows the output of the `SHOW TABLES;` command.
 
 ![Output of SHOW TABLES command](./images/database_design_images/show_tables_query.png "Output of SHOW TABLES")
 
+## Project Setup and Execution
+
+To run this project simply do 
+
+```bash
+npm install
+npm run dev
+```
+
+Then the node should be running on `http://localhost:3000/`.
+
+Thre is no need to manually create the database tables. All the databases are automatically created for you (look inside the `index.js`).
+
+
+## Future Work and Enhancements
+
+Man, there is much to do with this project but I will just list the top five.
+
+1. Need to add better checking and user isolation for more robust security. Currently a user could edit other users reviews by modifying what gets sent to the server. Additionally, the connection to the database is sent in plain text
+2. Im currently making too many databse calls. For a small application is fine but, if this app ever grows this issue will cause a bottleneck.
+3. The website front end needs polish and a little more clean up.
+4. The code is a mess, it needs to be cleaned up a little more.
+5. So much more...

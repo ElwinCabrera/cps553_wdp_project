@@ -27,7 +27,7 @@ class ReviewModel {
 
     static async update(reviewId, userId, data){
         let sql = `UPDATE review SET title=?, authors=?, genre=?, is_series=?, personal_rating=?, viewing_method=?, favorite_quote=?, review_or_summary=? WHERE review_id=? AND user_id=?`;
-        let values = [data.title, data.authors, data.genere, data.is_series, data.personal_rating, data.viewing_method, data.favorite_quote, data.review_or_summary, reviewId, userId];
+        let values = [data.title, data.authors, data.genre, data.is_series, data.personal_rating, data.viewing_method, data.favorite_quote, data.review_or_summary, reviewId, userId];
         let rowsUpdated = await conn.query(sql, values);
         return rowsUpdated;
     }
@@ -69,9 +69,10 @@ async function createTable(){
 	        CONSTRAINT fk_review_user FOREIGN KEY(user_id) REFERENCES user(user_id) ON DELETE SET NULL
         );
     `
+    await conn.query(sql)
 }
 
-createTable();
+// createTable();
 
 
-module.exports = { ReviewModel }
+module.exports = { ReviewModel, createTable }

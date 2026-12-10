@@ -51,14 +51,17 @@ CREATE TABLE IF NOT EXISTS review (
 	
 	-- Foreign key(s)
 	user_id INT,
-	title_id INT NOT NULL,
+	--title_id INT NOT NULL,
 	
 	-- Attributes
+	title VARCHAR(255) NOT NULL,
+	authors VARCHAR(255) NOT NULL,
+	genre VARCHAR(255) NOT NULL,
+	is_series BOOLEAN,
 	personal_rating ENUM('1', '2', '3', '4', '5'),
 	viewing_method VARCHAR(255),
 	favorite_quote VARCHAR(500),
 	review_or_summary TEXT NOT NULL, -- BLOB
-	
 	
 	-- Metadata
 	create_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP(),
@@ -66,7 +69,7 @@ CREATE TABLE IF NOT EXISTS review (
 	
 	-- Constraints
 	CONSTRAINT fk_review_user FOREIGN KEY(user_id) REFERENCES user(user_id) ON DELETE SET NULL,
-	CONSTRAINT fk_review_tile FOREIGN KEY(title_id) REFERENCES title(title_id) ON DELETE CASCADE
+	--CONSTRAINT fk_review_tile FOREIGN KEY(title_id) REFERENCES title(title_id) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS title_report (

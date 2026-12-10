@@ -2,8 +2,6 @@ const express = require('express')
 const User = require('../models/user_model')
 const router = express.Router()
 
-
-
 let isAuthenticated = (req, res, next) => {
     if (req.session.userId) return next();
     res.redirect('login.html')
@@ -28,9 +26,12 @@ router.get('/me', isAuthenticated, async (req, res) => {
 
 router.put('/update', isAuthenticated, async (req, res) => {
     try {
-        let {username, first_name, last_name } = req.body;
+        let {...data } = req.body;
         let userId = req.session.userId;
-        await User.UserModel.update(userId, username, first_name, last_name);
+        // let userCheck = await User.UserModel.findById(userId);
+        // if()
+        console.log(data)
+        await User.UserModel.update(userId, data.username, data.first_name, data.last_name);
         res.status(200).send({success: true, msg: "profile updated successfully"})
     } catch (err){
         res.status(500).send({success: false, error: err.message})

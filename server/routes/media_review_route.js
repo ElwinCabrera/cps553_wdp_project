@@ -1,5 +1,5 @@
 const express = require('express')
-const Media = require('../models/review_model')
+const Media = require('../models/media_review_model')
 const router = express.Router()
 
 
@@ -7,6 +7,17 @@ let isAuthenticated = (req, res, next) => {
     if (req.session.userId) return next();
     res.redirect('login.html')
 }
+
+
+router.get("/find/:id", async (req, res) => {
+    try {
+        console.log("request: " + req)
+        const media = await Media.ReviewModel.findById(req.params.id, req.session.userId)
+        res.status(200).send(media[0]);
+    } catch (error) {
+        res.status(404).send({message: error.message})
+    }
+})
 
 router.get('/all', async(req, res) => {
     try {
@@ -24,23 +35,29 @@ router.get('/dashboard', isAuthenticated, async (req, res) => {
 })
 
 router.post('/save', isAuthenticated, async (req, res) => {
-    let {review_id, ...mediaData} = req.body
+    let {mediaId, ...mediaData} = req.body
     let userId = req.session.userId;
 
-    mediaData.is_series = mediaData.is_series === 'on' ? 1: 0;
-
-    if(review_id){
-        await Media.ReviewModel.update(review_id, userId, mediaData)
-    } else {
-        await Media.ReviewModel.create(userId, mediaData)
+    console.log(mediaData)
+    try {
+        console.log("id2: " + mediaId)
+        if(mediaId){
+            await Media.ReviewModel.update(mediaId, userId, mediaData)
+            console.log("updating: " + mediaData) 
+        } else {
+            await Media.ReviewModel.create(userId, mediaData)
+        }
+    } catch (error){
+        res.status(404).send({message: error.message})
     }
+    
 
-    res.redirect('dashboard.html')
+    res.redirect('/dashboard.html')
 })
 
 router.get('/delete/:id', isAuthenticated, async (req, res) => {
     await Media.ReviewModel.delete(req.params.id, req.session.userId)
-    res.redirect('dashboard.html')
+    res.redirect('/dashboard.html')
 })
 
 module.exports = router

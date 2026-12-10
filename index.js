@@ -2,8 +2,11 @@ const express = require("express")
 const session = require("express-session")
 const path = require("path")
 const userRoutes = require("./server/routes/user_route")
-const mediaRoutes = require("./server/routes/media_route")
+const mediaRoutes = require("./server/routes/media_review_route")
+const userModel = require("./server/models/user_model")
+const mediaModel = require("./server/models/media_review_model")
 require("dotenv").config()
+
 
 const app = express()
 app.use(express.json())
@@ -34,6 +37,10 @@ app.get('/', function(req, res) {
 
 //app.use('/', (req, res ) => res.redirect("/public/index.html"))
 
+
+
+mediaModel.createTable();
+userModel.createTable();
 
 app.use("/user", userRoutes)
 app.use("/media", mediaRoutes)

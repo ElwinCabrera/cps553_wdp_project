@@ -33,23 +33,23 @@
 
         <div class="container">
             <h2>Media Details</h2>
-            <form action="/media/save" method="POST">
+            <form id="media-form" >
                 
-                <input type="hidden" name="review_id" value="">
+                <input id="review_id" type="hidden" name="review_id" value="">
 
                 <div class="form-group">
                     <label>Movie Title</label>
-                    <input type="text" name="title" required>
+                    <input id="title" type="text" name="title" required>
                 </div>
 
                 <div class="form-group">
                     <label>Authors/Directors</label>
-                    <input type="text" name="authors" required>
+                    <input id="authors" type="text" name="authors" required>
                 </div>
 
                 <div class="form-group">
                     <label>Genre</label>
-                    <input type="text" name="genre" required>
+                    <input id="genre" type="text" name="genre" required>
                 </div>
 
                 <div class="form-group checkbox">
@@ -59,7 +59,7 @@
 
                 <div class="form-group">
                     <label>Personal Rating</label>
-                    <select name="personal_rating">
+                    <select id="rating" name="personal_rating">
                         <option value="1">1</option>
                         <option value="2">2</option>
                         <option value="3">3</option>
@@ -70,24 +70,25 @@
 
                 <div class="form-group">
                     <label>Viewing Method (e.g. Netflix, Cinema)</label>
-                    <input type="text" name="viewing_method">
+                    <input id="viewing_method" type="text" name="viewing_method">
                 </div>
 
                 <div class="form-group">
                     <label>Favorite Quote</label>
-                    <input type="text" name="favorite_quote">
+                    <input id="fav_quotes" type="text" name="favorite_quote">
                 </div>
 
                 <div class="form-group">
                     <label>Review or Summary</label>
-                    <textarea name="review_or_summary" required></textarea>
+                    <textarea id="review_textbox" name="review_or_summary" required></textarea>
                 </div>
 
                 <div class="button-group">
                     <button type="submit" class="btn-save">Save Movie</button>
-                    <a href="/dashboard" class="btn-cancel">Cancel</a>
+                    <a href="./dashboard.html" class="btn-cancel">Cancel</a>
                 </div>
             </form>
+            <p id="error-msg" style="color: red;"></p>
         </div>
 
 

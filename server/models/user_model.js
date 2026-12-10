@@ -48,7 +48,7 @@ class UserModel {
     static async update(userId, username, firstName, lastName){
         if(!userId) throw Error("id cannot be empty or null!");
         if(!firstName || !lastName) throw Error("First or last name cannot be empty or null")
-        let queryUser = this.findByUsername(data.username);
+        let queryUser = this.findByUsername(username);
         if(!queryUser) throw Error("Could not find user by its username");
 
         let sql = `UPDATE user SET username = ?, first_name = ?, last_name = ? WHERE user_id = ?`
@@ -103,6 +103,6 @@ async function createTable() {
     await conn.query(sql);
 }
 
-createTable();
+// createTable();
 
-module.exports = { UserModel }
+module.exports = { UserModel, createTable }

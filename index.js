@@ -1,9 +1,16 @@
 const express = require("express")
-const app = express()
+const session = require("express-session")
+const path = require("path")
+const userRoutes = require("./server/routes/user_route")
+const mediaRoutes = require("./server/routes/media_route")
 require("dotenv").config()
 
-const userRoutes = require("./server/routes/user_route")
+const app = express()
 app.use(express.json())
+
+
+
+
 
 app.use(function(req, res, next) {
     res.header("Access-Control-Allow-Origin", "*");
@@ -12,13 +19,28 @@ app.use(function(req, res, next) {
     next();
 })
 
+app.use(session({
+    secret: 'shhh-this-is-a-secret',
+    resave: false,
+    saveUninitialized: false
+}))
 
 
-app.use("/users", userRoutes)
+app.use(express.static(path.join(__dirname, 'public')));
 
-// app.get('*', function(req, res) {
-//     res.sendFile(path.resolve(__dirname, 'public', 'index.html'))
-// })
+app.get('/', function(req, res) {
+    res.sendFile(path.resolve(__dirname, 'public', 'index.html'))
+})
+
+//app.use('/', (req, res ) => res.redirect("/public/index.html"))
+
+
+app.use("/user", userRoutes)
+app.use("/media", mediaRoutes)
+
+
+
+
 
 
 

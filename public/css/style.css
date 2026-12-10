@@ -36,18 +36,33 @@ body {
     
 }
 
-#media_input{
+.container { 
+    max-width: 800px; 
+    margin: 50px auto; 
+    background: white; 
+    padding: 30px; 
+    border-radius: 8px; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+    color: #333; 
+
+}
+.container h2 { 
+    margin-top: 0; 
+    color: #2c3e50; 
+}
+
+/* #media_input{
     text-align: center;
     margin-top: 50px;
-}
+} */
 
-.radio_btn_label{
+/* .radio_btn_label{
     display: inline-flex;
-}
+} */
 
-#review_textbox{
+/* #review_textbox{
     padding: 100px;
-}
+} */
 
 nav ul {
     list-style-type: none;
@@ -70,4 +85,77 @@ nav ul li a{
 #id {
     color: rgb(172,9 , 9);
     font-family: serif;
+}
+
+
+
+label { 
+    display: block; 
+    margin-bottom: 5px; 
+    font-weight: bold; 
+    margin-top: 15px; 
+}
+
+input, select, textarea { 
+    width: 100%; 
+    padding: 10px; 
+    border: 1px solid #ddd; 
+    border-radius: 4px; 
+    box-sizing: border-box; 
+}
+
+textarea { 
+    height: 100px; 
+}
+
+button, .btn-add { 
+    background: #007bff; 
+    color: white; 
+    padding: 10px 20px; 
+    border: none; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    font-size: 16px; 
+    text-decoration: none; 
+    display: inline-block; 
+    margin-top: 20px; 
+}
+
+button:hover { 
+    background: #0056b3; 
+}
+
+.header-actions { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 20px; 
+}
+table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    margin-top: 20px; 
+}
+
+th, td { 
+    padding: 12px; 
+    border-bottom: 1px solid #eee; 
+    text-align: left; 
+}
+th { 
+    background-color: #f8f9fa; 
+}
+
+.text-danger { 
+    color: red; 
+}
+
+.checkbox { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+}
+
+.checkbox input { 
+    width: auto; 
 }

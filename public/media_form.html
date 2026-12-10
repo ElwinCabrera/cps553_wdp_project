@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Elwin Cabrera">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/style.css">
+    <title>Media Archive - Add or Edit</title>
+</head>
+<body>
+
+    
+    <header>
+        <div id="logo_img_text">
+            <img id="logo_img" src="images/stock_photos/ivett-m-2EJoQ2tMhpc-unsplash.jpg" alt="A collection of DVDs">
+            <h2 id="logo_text">Media Vault</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="dashboard.html">My Home</a></li>
+                <!-- <li><a href="index.html">Test</a></li> -->
+                <li><a href="profile.html">My Profile</a></li>
+                <li><a href="/user/logout">Logout</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <h1 class="page_title" >Add or Edit a Movie or Series</h1>
+        <img id="img1" src="images/stock_photos/ivett-m-2EJoQ2tMhpc-unsplash.jpg" alt="A collection of DVDs">
+
+        <div class="container">
+            <h2>Media Details</h2>
+            <form action="/media/save" method="POST">
+                
+                <input type="hidden" name="review_id" value="">
+
+                <div class="form-group">
+                    <label>Movie Title</label>
+                    <input type="text" name="title" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Authors/Directors</label>
+                    <input type="text" name="authors" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Genre</label>
+                    <input type="text" name="genre" required>
+                </div>
+
+                <div class="form-group checkbox">
+                    <input type="checkbox" name="is_series" id="is_series">
+                    <label for="is_series">Is this a series?</label>
+                </div>
+
+                <div class="form-group">
+                    <label>Personal Rating</label>
+                    <select name="personal_rating">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Viewing Method (e.g. Netflix, Cinema)</label>
+                    <input type="text" name="viewing_method">
+                </div>
+
+                <div class="form-group">
+                    <label>Favorite Quote</label>
+                    <input type="text" name="favorite_quote">
+                </div>
+
+                <div class="form-group">
+                    <label>Review or Summary</label>
+                    <textarea name="review_or_summary" required></textarea>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn-save">Save Movie</button>
+                    <a href="/dashboard" class="btn-cancel">Cancel</a>
+                </div>
+            </form>
+        </div>
+
+
+
+        
+    </main>
+
+
+    <footer></footer>
+    
+    <script src="./scripts/main.js"></script>
+    <!-- <script src="./scripts/movie_review.js"></script> -->
+</body>
+</html>

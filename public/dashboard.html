@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Elwin Cabrera">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/style.css">
+    <title>Media Archive - My Media</title>
+</head>
+<body>
+
+    <header>
+        <div id="logo_img_text">
+            <img id="logo_img" src="images/stock_photos/ivett-m-2EJoQ2tMhpc-unsplash.jpg" alt="A collection of DVDs">
+            <h2 id="logo_text">Media Vault</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="dashboard.html">My Home</a></li>
+                <!-- <li><a href="index.html">Test</a></li> -->
+                <li><a href="profile.html">My Profile</a></li>
+                <li><a href="/user/logout">Logout</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <main>
+        <h1 class="page_title">Welcome to Your Media Archive</h1>
+        <img id="img1" src="images/stock_photos/ivett-m-2EJoQ2tMhpc-unsplash.jpg" alt="A collection of DVDs">
+        
+        <h2>My Movies</h2>
+        
+        <div class="container">
+            <div class="header-actions">
+                <h2>My Saved Movies</h2>
+                <a href="media-form.html" class="btn-add">+ Add Movie</a>
+            </div>
+
+            <table>
+                <thead>
+                    <tr><th>Title</th><th>Genre</th><th>Rating</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="media-list">
+                    <!-- I will put rows here via javascript -->
+                </tbody>
+            </table>
+        </div>
+
+        <span id="dashboard-marker"></span>
+
+
+
+    </main>
+
+
+    <footer></footer>
+
+
+    <script src="./scripts/main.js"></script>
+    <!-- <script src="./scripts/movie_review.js"></script> -->
+    
+</body>
+</html>
